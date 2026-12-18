@@ -135,7 +135,7 @@ function MagneticButton({
   );
 }
 
-export default function Hero() {
+export default function Hero({ resumeUrl }: { resumeUrl?: string }) {
   const heroRef = useRef<HTMLElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrambleTrigger, setScrambleTrigger] = useState(false);
@@ -502,6 +502,17 @@ export default function Hero() {
               >
                 Get in touch
               </MagneticButton>
+
+              {resumeUrl && (
+                <a
+                  data-hero-cta
+                  href={resumeUrl}
+                  download="Vishal-Choudhary-Resume.pdf"
+                  className="flex items-center gap-3 rounded-full bg-[#1D4ED8] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#111318]"
+                >
+                  Download Resume <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

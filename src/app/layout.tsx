@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import { shareMetadata } from "@/share";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -18,11 +18,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Vishal Choudhary — Software Engineer",
-  description:
-    "Software Engineer building backend systems, AI-powered geospatial applications, network security tools, and interactive web experiences.",
-};
+export const metadata = shareMetadata(
+  "Vishal Choudhary — Software Engineer",
+  "Software Engineer building backend systems, AI-powered geospatial applications, network security tools, and interactive web experiences."
+);
 
 export default function RootLayout({
   children,
