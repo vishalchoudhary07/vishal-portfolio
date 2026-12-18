@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const site = "https://vishalchoudhary07.github.io/vishal-portfolio";
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = host ? `https://${host}` : "https://vishalchoudhary07.github.io/vishal-portfolio";
 
 export function shareMetadata(title: string, description: string, slug?: string): Metadata {
   const url = site + (slug ? "/projects/" + slug : "/");

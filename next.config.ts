@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
-const isProd = process.env.NODE_ENV === "production";
+const pages = process.env.NODE_ENV === "production" && !process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: isProd ? "/vishal-portfolio" : "",
+  output: pages ? "export" : undefined,
+  basePath: pages ? "/vishal-portfolio" : "",
   images: {
-    unoptimized: true,
+    unoptimized: pages,
   },
 };
 

@@ -7,7 +7,9 @@ import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 
 export default function Home() {
-  const base = process.env.NODE_ENV === "production" ? "/vishal-portfolio" : "";
+  const base = process.env.NODE_ENV === "production" && !process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? "/vishal-portfolio"
+    : "";
   const hasResume = existsSync(join(process.cwd(), "public", "Vishal_Resume.pdf"));
   return (
     <main className="min-h-screen bg-[#0a0a0a]">
